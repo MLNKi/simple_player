@@ -1,0 +1,190 @@
+[gd_scene format=3 uid="uid://bnd82qdq6at2h"]
+
+[ext_resource type="Script" uid="uid://bm35ikw2dy5gd" path="res://player/entities/player/Player2.0/Scripts/Player/player_controller.gd" id="1_6a7fr"]
+[ext_resource type="Script" uid="uid://cx5sx0520a3ft" path="res://player/entities/player/Player2.0/Scripts/Player/Components/mouse_capture.gd" id="1_f1k1m"]
+[ext_resource type="Script" uid="uid://cd57tkkkq30as" path="res://player/entities/props/components/health_component.gd" id="2_s0ayg"]
+[ext_resource type="Script" uid="uid://b4y3rdr8b5sk2" path="res://player/entities/player/Player2.0/Scripts/Player/camera_controller.gd" id="4_hrwqd"]
+[ext_resource type="Script" uid="uid://bysfpdyhqkocy" path="res://player/entities/player/Player2.0/Scripts/Player/Components/camera_effects.gd" id="4_ujr0q"]
+[ext_resource type="AudioStream" uid="uid://c7m474t6w32iw" path="res://player/system/audio/5th.mp3" id="8_3tyw8"]
+[ext_resource type="PackedScene" uid="uid://ckintxwlosl35" path="res://player/system/ui/user_interface.tscn" id="19_n6m77"]
+[ext_resource type="AudioStream" uid="uid://dbefmst2cdhm6" path="res://player/system/audio/rain.ogg" id="28_dtkun"]
+[ext_resource type="Script" uid="uid://bpn5wton2i5bo" path="res://player/core/scene_exporter.gd" id="33_o31v6"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dtkun"]
+disable_ambient_light = true
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.52696675, 0.8960584, 0.99999994, 1)
+metallic_specular = 0.0
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_x8sir"]
+emission_shape = 3
+emission_box_extents = Vector3(50, 10, 50)
+direction = Vector3(1, -1, 0)
+spread = 10.0
+initial_velocity_min = 6.0
+initial_velocity_max = 12.0
+collision_mode = 2
+
+[sub_resource type="QuadMesh" id="QuadMesh_v1gyr"]
+size = Vector2(0.07, 0.07)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_m58ja"]
+radial_segments = 12
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_f1k1m"]
+height = 2.5
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ojyta"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_5jfbx"]
+
+[sub_resource type="AudioStreamOggVorbis" id="AudioStreamOggVorbis_s0ayg"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_s0ayg"]
+radius = 0.215
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s0ayg"]
+
+[node name="PlayerV2" type="CharacterBody3D" unique_id=1672123924 node_paths=PackedStringArray("camera", "camera_effects", "standing_collision", "crouching_collision", "crouch_check", "interaction_raycast") groups=["player"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7266881, 0)
+collision_mask = 3
+floor_stop_on_slope = false
+floor_block_on_wall = false
+floor_max_angle = 1.3089969
+script = ExtResource("1_6a7fr")
+camera = NodePath("CameraController")
+camera_effects = NodePath("CameraController/Camera3D")
+standing_collision = NodePath("StandingCollision")
+crouching_collision = NodePath("CrouchingCollision")
+crouch_check = NodePath("CrouchCheck")
+interaction_raycast = NodePath("CameraController/Camera3D/InteractionRaycast")
+crouch_speed = 1.005
+fall_damage_enabled = false
+safe_fall_height = 8.0
+
+[node name="RemoteTransform3D" type="RemoteTransform3D" parent="." unique_id=1471018479]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.506433, 0)
+update_rotation = false
+update_scale = false
+
+[node name="Rain" type="GPUParticles3D" parent="." unique_id=1178905928]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13.309151, 0)
+visible = false
+material_override = SubResource("StandardMaterial3D_dtkun")
+lod_bias = 0.1
+amount = 20000
+fixed_fps = 15
+visibility_aabb = AABB(-25, -50, -25, 50, 50, 50)
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_x8sir")
+draw_pass_1 = SubResource("QuadMesh_v1gyr")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=1367725895 groups=["player"]]
+script = ExtResource("2_s0ayg")
+metadata/_custom_type_script = "uid://cd57tkkkq30as"
+
+[node name="PlaceholderMesh" type="MeshInstance3D" parent="." unique_id=189257449]
+visible = false
+mesh = SubResource("CapsuleMesh_m58ja")
+
+[node name="StandingCollision" type="CollisionShape3D" parent="." unique_id=1774864716]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52048093, 0)
+shape = SubResource("CapsuleShape3D_f1k1m")
+
+[node name="CrouchingCollision" type="CollisionShape3D" parent="." unique_id=243772652]
+shape = SubResource("SphereShape3D_ojyta")
+
+[node name="VaultRayCast3D" type="RayCast3D" parent="." unique_id=816514366]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31150967, 0.023331404)
+target_position = Vector3(0, 0, -2)
+
+[node name="CrouchCheck" type="ShapeCast3D" parent="." unique_id=943751477]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2688994, 0)
+shape = SubResource("SphereShape3D_5jfbx")
+target_position = Vector3(0, 0.5, 0)
+
+[node name="UserInterface" parent="." unique_id=849008756 instance=ExtResource("19_n6m77")]
+
+[node name="DinamicCrosshair" parent="UserInterface/DinamicCrosshair" parent_id_path=PackedInt32Array(849008756, 1777377089) index="0" unique_id=189629415 node_paths=PackedStringArray("PLAYER_CONTROLLER")]
+PLAYER_CONTROLLER = NodePath("../../..")
+
+[node name="CameraController" type="Node3D" parent="." unique_id=956276714 node_paths=PackedStringArray("player_controller", "component_mouse_capture")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2669387, 0)
+script = ExtResource("4_hrwqd")
+debug = true
+player_controller = NodePath("..")
+component_mouse_capture = NodePath("../Components/MouseCaptureComponent")
+
+[node name="Camera3D" type="Camera3D" parent="CameraController" unique_id=1753631440 node_paths=PackedStringArray("player")]
+cull_mask = 1048573
+current = true
+fov = 65.0
+size = 0.091
+near = 0.001
+script = ExtResource("4_ujr0q")
+player = NodePath("../..")
+
+[node name="InteractionRaycast" type="RayCast3D" parent="CameraController/Camera3D" unique_id=1314595141]
+visible = false
+exclude_parent = false
+target_position = Vector3(0, 0, -3)
+collision_mask = 3
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="CameraController/Camera3D" unique_id=1268619932]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3855579, -0.30619025, -0.5110238)
+stream = SubResource("AudioStreamOggVorbis_s0ayg")
+
+[node name="ObjectGrabberShapeCast3D" type="ShapeCast3D" parent="CameraController" unique_id=275924478]
+shape = SubResource("SphereShape3D_s0ayg")
+target_position = Vector3(0, 0, -3)
+collision_mask = 17
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraController" unique_id=1778328828]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+collision_mask = 17
+spring_length = 10.0
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="CameraController/SpringArm3D" unique_id=77621353]
+visible = false
+radius = 0.05
+material = SubResource("StandardMaterial3D_s0ayg")
+
+[node name="GrabbedAnchor" type="Marker3D" parent="CameraController/SpringArm3D" unique_id=1823869331]
+
+[node name="Rain" type="AudioStreamPlayer3D" parent="CameraController" unique_id=399577649]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3855579, 11.928015, -0.5110238)
+stream = ExtResource("28_dtkun")
+panning_strength = 0.2
+parameters/looping = true
+
+[node name="Song" type="AudioStreamPlayer3D" parent="CameraController" unique_id=1985766927]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.39751503, 0.15683734)
+stream = ExtResource("8_3tyw8")
+volume_db = -9.17
+max_db = -1.325
+parameters/looping = true
+
+[node name="Components" type="Node" parent="." unique_id=992949368]
+
+[node name="MouseCaptureComponent" type="Node" parent="Components" unique_id=416303324]
+script = ExtResource("1_f1k1m")
+debug = true
+mouse_sensitivity = 0.005
+metadata/_custom_type_script = "uid://cx5sx0520a3ft"
+
+[node name="SceneEXPORTER" type="Node" parent="." unique_id=1935916827]
+script = ExtResource("33_o31v6")
+show_packed_logs = true
+metadata/_custom_type_script = "uid://bpn5wton2i5bo"
+
+[connection signal="died" from="HealthComponent" to="." method="_on_health_component_died"]
+
+[editable path="UserInterface"]
+[editable path="UserInterface/FPSLabel"]
+[editable path="UserInterface/HealthUI"]
+[editable path="UserInterface/Damage(temp)"]
+[editable path="UserInterface/DinamicCrosshair"]
